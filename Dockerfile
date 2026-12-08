@@ -17,21 +17,21 @@ ARG ZLIB_VERSION=1.4
 ARG LIBGD_VERSION=2.3.3
 ARG MODSECURITY_VERSION=3.0.17
 ARG LUAJIT2_VERSION=2.1
-ARG LUAJIT2_PACKAGE_VERSION=2.1-20261107
+ARG LUAJIT2_PACKAGE_VERSION=2.1-20261117
 ARG LUA_RESTY_CORE_VERSION=0.1.32R1
 ARG LUA_RESTY_LRUCACHE_VERSION=0.15
 ARG LIBMAXMINDDB_VERSION=1.14.1
 
 # NOTE: these are updated as required (NGINX modules)
 ARG MODSECURITY_MODULE_VERSION=1.0.4
-ARG HEADERS_MORE_MODULE_VERSION=0.41
+ARG HEADERS_MORE_MODULE_VERSION=0.42
 ARG HTTP_AUTH_PAM_MODULE_VERSION=1.5.5
 ARG CACHE_PURGE_MODULE_VERSION=3.0.4
 ARG DAV_EXT_MODULE_VERSION=3.0.0
 ARG DEVEL_KIT_MODULE_VERSION=0.3.6
 ARG ECHO_MODULE_VERSION=0.66
 ARG FANCYINDEX_MODULE_VERSION=0.6.0
-ARG NCHAN_MODULE_VERSION=1.3.8
+ARG NCHAN_MODULE_VERSION=1.3.9
 # NOTE: LUA_MODULE_VERSION and LUA_RESTY_CORE_VERSION are a matched pair: resty-core's base.lua errors at run time unless
 # ngx_lua_version is exactly the one it expects (0.1.32Rx wants 0.10.29Rx); every newer resty-core is still a release
 # candidate, so bump both together once a final one ships
@@ -39,11 +39,11 @@ ARG LUA_MODULE_VERSION=0.10.29R2
 ARG RTMP_MODULE_VERSION=1.2.2
 ARG UPSTREAM_FAIR_MODULE_VERSION=0.1.3
 ARG HTTP_GEOIP2_MODULE_VERSION=3.4
-ARG NGX_MRUBY_VERSION=2.7.5
+ARG NGX_MRUBY_VERSION=2.7.20
 # NOTE: hiredis is cloned and built by mruby-redis (an ngx_mruby gem); MRUBY_REDIS_HIREDIS_VERSION (see build_mruby) pins
 # it to this tag. hiredis >= 1.4.0's ffc.h trips mruby's -Wundef ("#if FFC_DEBUG"), but the gem builds hiredis with
 # USE_WERROR=0, so that is only a warning.
-ARG HIREDIS_VERSION=1.5.0
+ARG HIREDIS_VERSION=1.5.1
 
 # NOTE: these are debian package versions derived from the above (for packages that will be publicly published)
 # NOTE: tried using debian epoch BUT it looks like there's a bug in apt where if the package name contains a ':' character, it doesn't install the package (says nothing to be done)
