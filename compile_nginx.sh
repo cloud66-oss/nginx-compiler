@@ -38,7 +38,7 @@ case $1 in
 	;;
     26.04)
 	OPERATING_SYSTEM_CODENAME=resolute
-        OPENSSL_VERSION=3.5.9
+        OPENSSL_VERSION=3.5.10
 	;;
     *)
 	echo "Unknown operating system"
